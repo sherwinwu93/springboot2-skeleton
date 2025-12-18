@@ -1,7 +1,8 @@
 wsl-ip: 127.0.0.1
+jdc-ip: 116.198.225.38
 
 server:
-  port: 9010
+  port: 9020
   servlet:
     encoding:
       enabled: true
@@ -53,89 +54,100 @@ spring:
   main:
     allow-bean-definition-overriding: true
   redis:
-    host: ${wsl-ip}
+    host: ${jdc-ip}
     port: 6379
     database: 0
     password: Wusd123..
-  shardingsphere:
-    datasource:
-      names: db1,db2,db1s,db2s
-      db1:
-        type: com.zaxxer.hikari.HikariDataSource
-        driver-class-name: com.mysql.cj.jdbc.Driver
-        url: jdbc:mysql://${wsl-ip}:3306/db1?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
-        username: root
-        password: Wusd123..
-      db2:
-        type: com.zaxxer.hikari.HikariDataSource
-        driver-class-name: com.mysql.cj.jdbc.Driver
-        url: jdbc:mysql://${wsl-ip}:3306/db2?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
-        username: root
-        password: Wusd123..
-      db1s:
-        type: com.zaxxer.hikari.HikariDataSource
-        driver-class-name: com.mysql.cj.jdbc.Driver
-        url: jdbc:mysql://${wsl-ip}:3307/db1?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
-        username: root
-        password: Wusd123..
-      db2s:
-        type: com.zaxxer.hikari.HikariDataSource
-        driver-class-name: com.mysql.cj.jdbc.Driver
-        url: jdbc:mysql://${wsl-ip}:3307/db2?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
-        username: root
-        password: Wusd123..
-    rules:
-      sharding:
-        tables:
-          t_order:
-            actual-data-nodes: ms1.t_order$->{1..2}
-            table-strategy:
-              standard:
-                sharding-column: order_id
-                sharding-algorithm-name: t_order_inline
-            key-generate-strategy:
-              column: order_id
-              key-generator-name: snowflake
-          t_student:
-            actual-data-nodes: ms$->{1..2}.t_student
-            database-strategy:
-              standard:
-                sharding-column: student_id
-                sharding-algorithm-name: t_student_db_hash
-            key-generate-strategy:
-              column: student_id
-              key-generator-name: snowflake
-        sharding-algorithms:
-          t_order_inline:
-            type: INLINE
-            props:
-              algorithm-expression: t_order$->{order_id % 2 + 1}
-          t_student_db_hash:
-            type: INLINE
-            props:
-              algorithm-expression: ms$->{student_id % 2 + 1}
-        key-generators:
-          snowflake:
-            type: SNOWFLAKE
-      readwrite-splitting:
-        data-sources:
-          load-balancers:
-            roundRobin:
-              type: ROUND_ROBIN
-          ms1:
-            props:
-              auto-aware-data-source-name: db1
-              write-data-source-name: db1
-              read-data-source-names: db1s
-              load-balancer-name: roundRobin
-            type: Static
-          ms2:
-            props:
-              auto-aware-data-source-name: db2
-              write-data-source-name: db2
-              read-data-source-names: db2s
-              load-balancer-name: roundRobin
-            type: Static
-    props:
-      sql-show: true
-      rewrite-bindings: false
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${jdc-ip}:3306/sherwin?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: root
+    password: Wusd123..
+#  redis:
+#    host: ${wsl-ip}
+#    port: 6379
+#    database: 0
+#    password: Wusd123..
+#  shardingsphere:
+#    datasource:
+#      names: db1,db2,db1s,db2s
+#      db1:
+#        type: com.zaxxer.hikari.HikariDataSource
+#        driver-class-name: com.mysql.cj.jdbc.Driver
+#        url: jdbc:mysql://${wsl-ip}:3306/db1?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+#        username: root
+#        password: Wusd123..
+#      db2:
+#        type: com.zaxxer.hikari.HikariDataSource
+#        driver-class-name: com.mysql.cj.jdbc.Driver
+#        url: jdbc:mysql://${wsl-ip}:3306/db2?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+#        username: root
+#        password: Wusd123..
+#      db1s:
+#        type: com.zaxxer.hikari.HikariDataSource
+#        driver-class-name: com.mysql.cj.jdbc.Driver
+#        url: jdbc:mysql://${wsl-ip}:3307/db1?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+#        username: root
+#        password: Wusd123..
+#      db2s:
+#        type: com.zaxxer.hikari.HikariDataSource
+#        driver-class-name: com.mysql.cj.jdbc.Driver
+#        url: jdbc:mysql://${wsl-ip}:3307/db2?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+#        username: root
+#        password: Wusd123..
+#    rules:
+#      sharding:
+#        tables:
+#          t_order:
+#            actual-data-nodes: ms1.t_order$->{1..2}
+#            table-strategy:
+#              standard:
+#                sharding-column: order_id
+#                sharding-algorithm-name: t_order_inline
+#            key-generate-strategy:
+#              column: order_id
+#              key-generator-name: snowflake
+#          t_student:
+#            actual-data-nodes: ms$->{1..2}.t_student
+#            database-strategy:
+#              standard:
+#                sharding-column: student_id
+#                sharding-algorithm-name: t_student_db_hash
+#            key-generate-strategy:
+#              column: student_id
+#              key-generator-name: snowflake
+#        sharding-algorithms:
+#          t_order_inline:
+#            type: INLINE
+#            props:
+#              algorithm-expression: t_order$->{order_id % 2 + 1}
+#          t_student_db_hash:
+#            type: INLINE
+#            props:
+#              algorithm-expression: ms$->{student_id % 2 + 1}
+#        key-generators:
+#          snowflake:
+#            type: SNOWFLAKE
+#      readwrite-splitting:
+#        data-sources:
+#          load-balancers:
+#            roundRobin:
+#              type: ROUND_ROBIN
+#          ms1:
+#            props:
+#              auto-aware-data-source-name: db1
+#              write-data-source-name: db1
+#              read-data-source-names: db1s
+#              load-balancer-name: roundRobin
+#            type: Static
+#          ms2:
+#            props:
+#              auto-aware-data-source-name: db2
+#              write-data-source-name: db2
+#              read-data-source-names: db2s
+#              load-balancer-name: roundRobin
+#            type: Static
+#    props:
+#      sql-show: true
+#      rewrite-bindings: false
