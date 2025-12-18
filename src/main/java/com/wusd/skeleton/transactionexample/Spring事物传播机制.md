@@ -74,7 +74,7 @@ public void childTest(String name)  {
     }
     // a1~b1不入库, 没有事务
 ```
-```javascript
+```c
    @Transactional(propagation = Propagation.REQUIRED)
    public void mainTest(String name) {
         A(a1);
@@ -88,7 +88,7 @@ public void childTest(String name)  {
     }
     // a1~b1不入库, 同一个事务
 ```
-```javascript
+```c
    public void mainTest(String name) {
         A(a1);
         childTest(name);
@@ -101,7 +101,7 @@ public void childTest(String name)  {
     }
     // a1入库, b1不入库, 调用childTest直接报错
 ```
-```javascript
+```c
    @Transactional(propagation = Propagation.REQUIRED)
    public void mainTest(String name) {
         A(a1);
@@ -115,7 +115,7 @@ public void childTest(String name)  {
     // a1~b1不入库, 同一个事务
 ```
 - REQUIREDS_NEW:
-```javascript
+```c
    public void mainTest(String name) {
         A(a1);
         childTest(name);
@@ -127,7 +127,7 @@ public void childTest(String name)  {
     }
     // a1入库, b1不入库
 ```
-```javascript
+```c
    @Transactional(propagation = Propagation.REQUIRED)
    public void mainTest(String name) {
         A(a1);
@@ -140,7 +140,7 @@ public void childTest(String name)  {
     }
     // a1~b1不入库, childTest抛出异常,回滚b1; 异常再抛出到父事务,父事务回滚
 ```
-```javascript
+```c
    @Transactional(propagation = Propagation.REQUIRED)
    public void mainTest(String name) {
         A(a1);
