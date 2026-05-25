@@ -13,11 +13,11 @@ import java.sql.Types;
  * @description
  */
 public class CodeGenerator {
-//    private static final String URL = "jdbc:mysql://localhost:3306/db1?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true";
-    private static final String URL = "jdbc:mysql://116.198.225.38:3306/sherwin?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true";
-    private static final String USERNAME = "root";
-    private static final String PASSWORD = "Wusd123..";
-    private static final String[] TABLES = {"transaction_test"};
+    //    private static final String URL = "jdbc:mysql://localhost:3306/db1?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true";
+    private static final String URL = "jdbc:oracle:thin:@10.99.3.51:1521:eisp";
+    private static final String USERNAME = "xpp_sfa";
+    private static final String PASSWORD = "oracle";
+    private static final String[] TABLES = {"BASIS_VW_DISPLAY"};
     private static final String[] TABLE_PREFIXS = {"t_"};
 
     public static void main(String[] args) {
@@ -31,13 +31,18 @@ public class CodeGenerator {
                 .dataSourceConfig(builder ->
                         builder.typeConvertHandler((globalConfig, typeRegistry, metaInfo) -> {
                             int typeCode = metaInfo.getJdbcType().TYPE_CODE;
+
+                            // 防止数字溢出的关键配置
+                            if (typeCode == Types.NUMERIC || typeCode == Types.DECIMAL) {
+                                return DbColumnType.LONG;
+                            }
                             if (typeCode == Types.TINYINT) {
-                                // 自定义类型转换
-                                return DbColumnType.INTEGER;
+                                return DbColumnType.LONG; // 统一转为 INTEGER 避免溢出
                             }
                             return typeRegistry.getColumnType(metaInfo);
                         })
                 )
+
                 .packageConfig(builder -> builder
                         .parent("com.wusd.skeleton")
                         .entity("entity.po")
